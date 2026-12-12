@@ -33,6 +33,37 @@ python3 -m saltwatch cast cape sill 1
 python3 -m saltwatch adoption cape
 ```
 
+## Review late references
+
+A review round reads the sealed field edition and the current shore material. `review` records the per-window conclusion; it can be repeated as later batches arrive.
+
+```sh
+python3 -m saltwatch reference-import cape examples/cape-reference-first.json
+python3 -m saltwatch review cape r1
+python3 -m saltwatch review-status cape r1
+```
+
+Each window is `proven_offset` with one shared `offset_milli`, `proven_no_offset` with `offset_milli` 0, or `pending` with no adoptable value. The report lists every probe-versus-shore gap, the consistent offset interval and whether the trustworthy shore profiles show a thermocline.
+
+One correction edition number is reserved per reviewed leg. Spend it early on proven windows:
+
+```sh
+python3 -m saltwatch review-adopt cape r1 --windows sill
+python3 -m saltwatch collect cape 2 sill-team --windows sill
+```
+
+or wait and deliver the whole leg at once, which fails while any reviewed window is still pending:
+
+```sh
+python3 -m saltwatch reference-import cape examples/cape-reference-rest.json
+python3 -m saltwatch review cape r1
+python3 -m saltwatch review-adopt cape r1
+python3 -m saltwatch collect cape 2 whole-team
+python3 -m saltwatch review-adoption cape
+```
+
+Once a round begins the field edition only answers previously recorded receipts. A sealed correction never gains windows or changes content, and a refused call records nothing. Reads through `receipt` keep the original edition, windows and values.
+
 Use `reference-sheet` for flat CSV from the shore station. Its header is identical to the JSON record fields. The [data contract](docs/SPEC.md) lists the fields and quality values.
 
 ## HTTP station
@@ -42,6 +73,11 @@ PYTHONPATH=src python3 -m saltwatch --db cape.sqlite serve --port 8080
 curl http://127.0.0.1:8080/healthz
 curl http://127.0.0.1:8080/routes
 curl 'http://127.0.0.1:8080/receipt?leg=cape&request=old-sill'
+curl -X POST -H 'Content-Type: application/json' -d '{"leg":"cape","round":"r1"}' http://127.0.0.1:8080/review
+curl -X POST -H 'Content-Type: application/json' \
+     -d '{"leg":"cape","round":"r1","windows":["sill"]}' http://127.0.0.1:8080/review-adopt
+curl -X POST -H 'Content-Type: application/json' \
+     -d '{"leg":"cape","edition":2,"request":"sill-team","windows":["sill"]}' http://127.0.0.1:8080/collect
 ```
 
 Use JSON objects for `POST` requests. The [HTTP contract](docs/SPEC.md#local-http) lists the required fields.

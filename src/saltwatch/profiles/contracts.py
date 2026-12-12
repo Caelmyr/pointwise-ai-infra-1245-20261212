@@ -10,13 +10,22 @@ class FieldPoint:
     cast: int
     shallow_milli: float
     deep_milli: float
+    shallow_primary: int | None = None
+    shallow_twin: int | None = None
+    deep_primary: int | None = None
+    deep_twin: int | None = None
 
     @property
     def gradient_milli(self):
         return self.deep_milli - self.shallow_milli
 
+    def probe_values(self, band):
+        return (self.shallow_primary, self.shallow_twin) if band == 'shallow' else (self.deep_primary, self.deep_twin)
+
     def document(self):
-        return {**asdict(self), 'gradient_milli': self.gradient_milli}
+        return {**asdict(self), 'gradient_milli': self.gradient_milli,
+                'probes': {'shallow': {'primary': self.shallow_primary, 'twin': self.shallow_twin},
+                           'deep': {'primary': self.deep_primary, 'twin': self.deep_twin}}}
 
 
 @dataclass(frozen=True)

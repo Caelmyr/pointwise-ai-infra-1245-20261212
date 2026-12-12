@@ -37,13 +37,13 @@ class Delivery:
         leg = token(leg, 'leg')
         number = integer(number, 'edition', 1, MAX_EDITION)
         with self.archive.read() as conn:
-            return header(load(conn, leg, number)).document()
+            return header(load(conn, leg, number))
 
     def editions(self, leg):
         leg = token(leg, 'leg')
         with self.archive.read() as conn:
             rows = conn.execute('SELECT * FROM edition WHERE leg=? ORDER BY number DESC', (leg,))
-            return {'leg': leg, 'editions': [header(row).document() for row in rows]}
+            return {'leg': leg, 'editions': [header(row) for row in rows]}
 
     def adoption(self, leg, number=None):
         leg = token(leg, 'leg')

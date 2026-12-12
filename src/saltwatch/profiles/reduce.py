@@ -38,7 +38,8 @@ def reduce_window(window, casts):
         if not cast.ready:
             excluded[cast.number] = cast.flags()
             continue
-        point = FieldPoint(cast.number, cast.shallow.central, cast.deep.central)
+        point = FieldPoint(cast.number, cast.shallow.central, cast.deep.central,
+                           cast.shallow.primary, cast.shallow.twin, cast.deep.primary, cast.deep.twin)
         shallow.add(point.shallow_milli)
         deep.add(point.deep_milli)
         gradient.add(point.gradient_milli)

@@ -26,6 +26,9 @@ CREATE TABLE IF NOT EXISTS edition (
     created TEXT NOT NULL,
     seal TEXT NOT NULL,
     body TEXT NOT NULL,
+    kind TEXT NOT NULL DEFAULT 'field',
+    round_id TEXT,
+    summary TEXT,
     PRIMARY KEY (leg, number)
 ) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS collection (
@@ -37,12 +40,36 @@ CREATE TABLE IF NOT EXISTS collection (
     PRIMARY KEY (leg, request_id),
     FOREIGN KEY (leg, number) REFERENCES edition (leg, number)
 ) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS review_round (
+    leg TEXT NOT NULL,
+    round_id TEXT NOT NULL,
+    created TEXT NOT NULL,
+    field_edition INTEGER NOT NULL,
+    body TEXT NOT NULL,
+    edition INTEGER,
+    PRIMARY KEY (leg, round_id),
+    FOREIGN KEY (leg, field_edition) REFERENCES edition (leg, number),
+    FOREIGN KEY (leg, edition) REFERENCES edition (leg, number)
+) WITHOUT ROWID;
 """
+
+
+def _add_missing_columns(conn: sqlite3.Connection) -> None:
+    """Keep archives made before review rounds usable in place."""
+    columns = {row[1] for row in conn.execute('PRAGMA table_info(edition)')}
+    for name, declaration in (
+        ('kind', "kind TEXT NOT NULL DEFAULT 'field'"),
+        ('round_id', 'round_id TEXT'),
+        ('summary', 'summary TEXT'),
+    ):
+        if name not in columns:
+            conn.execute(f'ALTER TABLE edition ADD COLUMN {declaration}')
 
 
 def install(conn: sqlite3.Connection) -> None:
     conn.execute('PRAGMA journal_mode=WAL')
     conn.executescript(SCHEMA)
+    _add_missing_columns(conn)
 
 
 def write_observations(conn, feed: Feed, leg: str, records) -> tuple[int, int]:

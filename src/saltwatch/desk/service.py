@@ -4,6 +4,7 @@ from ..delivery.service import Delivery
 from ..ingest.service import ProbeBook
 from ..profiles.service import Profiles
 from ..references.service import ReferenceShelf
+from ..reviews.service import Corrections
 from .contracts import Response, body_fields, decode_body, target
 
 
@@ -14,6 +15,7 @@ class Desk:
         self.profiles = Profiles(self.archive)
         self.references = ReferenceShelf(self.archive)
         self.delivery = Delivery(self.archive)
+        self.reviews = Corrections(self.archive)
 
     def routes(self):
         return {
@@ -30,12 +32,25 @@ class Desk:
             ('GET', '/reference'): (self.references.browse, ('leg',), ('window', 'source')),
             ('GET', '/editions'): (self.delivery.editions, ('leg',), ()),
             ('GET', '/receipt'): (self.delivery.receipt, ('leg', 'request'), ()),
+            ('GET', '/review'): (self.review_status, ('leg',), ('round',)),
+            ('GET', '/review-adoption'): (self.reviews.adoption, ('leg',), ()),
             ('POST', '/probe'): (self.probes.record, ('leg', 'rows'), ()),
             ('POST', '/verify'): (self.delivery.verify, ('leg', 'request', 'presented'), ()),
             ('POST', '/reference'): (self.references.intake, ('leg', 'rows'), ()),
             ('POST', '/publish'): (self.delivery.publish, ('leg',), ()),
+            ('POST', '/review'): (self.review_round, ('leg', 'round'), ()),
+            ('POST', '/review-adopt'): (self.review_adopt, ('leg', 'round'), ('windows',)),
             ('POST', '/collect'): (self.delivery.collect, ('leg', 'edition', 'request'), ('windows',)),
         }
+
+    def review_round(self, leg, round):
+        return self.reviews.review(leg, round)
+
+    def review_status(self, leg, round=None):
+        return self.reviews.status(leg, round)
+
+    def review_adopt(self, leg, round, windows=None):
+        return self.reviews.adjudicate(leg, round, windows)
 
     def inspect_cast(self, leg, window, cast):
         if not cast.isascii() or not cast.isdecimal() or len(cast) > 8:

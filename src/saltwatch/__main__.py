@@ -59,6 +59,18 @@ def parser():
     sample.add_argument('sample')
     command('reference-comparison', 'compare independently filed reference material',
             lambda desk, args: desk.references.comparison(args.leg))
+    review = command('review', 'review late shore references for a published field leg',
+                     lambda desk, args: desk.reviews.review(args.leg, args.round))
+    review.add_argument('round')
+    adopt = command('review-adopt', 'seal the one correction edition for this review round',
+                    lambda desk, args: desk.reviews.adjudicate(args.leg, args.round, args.windows))
+    adopt.add_argument('round')
+    adopt.add_argument('--windows', nargs='+')
+    review_status = command('review-status', 'show review conclusions and any sealed correction',
+                            lambda desk, args: desk.reviews.status(args.leg, args.round))
+    review_status.add_argument('round', nargs='?')
+    command('review-adoption', 'list the windows downstream can newly adopt',
+            lambda desk, args: desk.reviews.adoption(args.leg))
     history = command('reference-history', 'show revisions of a reference slot', lambda desk, args:
                       desk.references.history(args.leg, args.window, args.cast, args.band, args.source))
     history.add_argument('window')
