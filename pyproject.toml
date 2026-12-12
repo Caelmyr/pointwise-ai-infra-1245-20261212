@@ -1,0 +1,10 @@
+[project]
+name = "saltwatch"
+version = "0.1.0"
+description = "Local salinity observations and field data delivery"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

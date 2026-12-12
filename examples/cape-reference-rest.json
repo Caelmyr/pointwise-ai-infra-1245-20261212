@@ -1,0 +1,4 @@
+[
+  {"window": "basin", "cast": 2, "band": "shallow", "source": "shore", "sample": "basin-2-shallow", "milli": 33900, "quality": "ok", "revision": 1},
+  {"window": "basin", "cast": 2, "band": "deep", "source": "shore", "sample": "basin-2-deep", "milli": 33930, "quality": "ok", "revision": 1}
+]

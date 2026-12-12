@@ -1,0 +1,1 @@
+"""SaltWatch business package."""

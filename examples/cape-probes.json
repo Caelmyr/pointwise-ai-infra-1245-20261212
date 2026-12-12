@@ -1,0 +1,18 @@
+[
+  {"window": "sill", "cast": 1, "band": "shallow", "probe": "primary", "milli": 34200, "quality": "ok", "revision": 1},
+  {"window": "sill", "cast": 1, "band": "shallow", "probe": "twin", "milli": 34200, "quality": "ok", "revision": 1},
+  {"window": "sill", "cast": 1, "band": "deep", "probe": "primary", "milli": 34800, "quality": "ok", "revision": 1},
+  {"window": "sill", "cast": 1, "band": "deep", "probe": "twin", "milli": 34800, "quality": "ok", "revision": 1},
+  {"window": "sill", "cast": 2, "band": "shallow", "probe": "primary", "milli": 34200, "quality": "ok", "revision": 1},
+  {"window": "sill", "cast": 2, "band": "shallow", "probe": "twin", "milli": 34200, "quality": "ok", "revision": 1},
+  {"window": "sill", "cast": 2, "band": "deep", "probe": "primary", "milli": 34800, "quality": "ok", "revision": 1},
+  {"window": "sill", "cast": 2, "band": "deep", "probe": "twin", "milli": 34800, "quality": "ok", "revision": 1},
+  {"window": "basin", "cast": 1, "band": "shallow", "probe": "primary", "milli": 33900, "quality": "ok", "revision": 1},
+  {"window": "basin", "cast": 1, "band": "shallow", "probe": "twin", "milli": 33900, "quality": "ok", "revision": 1},
+  {"window": "basin", "cast": 1, "band": "deep", "probe": "primary", "milli": 33930, "quality": "ok", "revision": 1},
+  {"window": "basin", "cast": 1, "band": "deep", "probe": "twin", "milli": 33930, "quality": "ok", "revision": 1},
+  {"window": "basin", "cast": 2, "band": "shallow", "probe": "primary", "milli": 33900, "quality": "ok", "revision": 1},
+  {"window": "basin", "cast": 2, "band": "shallow", "probe": "twin", "milli": 33900, "quality": "ok", "revision": 1},
+  {"window": "basin", "cast": 2, "band": "deep", "probe": "primary", "milli": 33930, "quality": "ok", "revision": 1},
+  {"window": "basin", "cast": 2, "band": "deep", "probe": "twin", "milli": 33930, "quality": "ok", "revision": 1}
+]

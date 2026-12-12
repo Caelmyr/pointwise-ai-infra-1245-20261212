@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:24751:8080"
+    volumes:
+      - survey:/var/lib/saltwatch
+volumes:
+  survey:
